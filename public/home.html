@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JINJAZ | 神社巡礼メモ</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      line-height: 1.7;
+    }
+
+    h1 {
+      margin-bottom: 0.2rem;
+    }
+
+    .sub {
+      color: #555;
+      margin-top: 0;
+    }
+
+    form>div {
+      margin: 10px 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    .inline label {
+      display: inline-block;
+      font-weight: 400;
+      margin-right: 12px;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .checks label {
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    hr {
+      margin: 22px 0;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        max-width: 900px;
+        margin: 20px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>JINJAZ</h1>
+  <p class="sub">神社巡礼メモ（東京バージョン）</p>
+
+  <section>
+    <h2>今日はどの神社にお参りしました？</h2>
+
+    <!-- まだAPI未接続。次のステップでJSから /api/visit/create に送る -->
+    <form id="createForm">
+      <div>
+        <label>神社の名</label>
+        <input type="text" name="shrine" placeholder="例：湯島天満宮" required />
+      </div>
+
+      <div>
+        <label>所在地</label>
+        <select name="prefecture" required>
+          <option value="">選択してください</option>
+
+          <option>千代田区</option>
+          <option>中央区</option>
+          <option>港区</option>
+          <option>新宿区</option>
+          <option>文京区</option>
+          <option>台東区</option>
+          <option>墨田区</option>
+          <option>江東区</option>
+          <option>品川区</option>
+          <option>目黒区</option>
+          <option>大田区</option>
+          <option>世田谷区</option>
+          <option>渋谷区</option>
+          <option>中野区</option>
+          <option>杉並区</option>
+          <option>豊島区</option>
+          <option>北区</option>
+          <option>荒川区</option>
+          <option>板橋区</option>
+          <option>練馬区</option>
+          <option>足立区</option>
+          <option>葛飾区</option>
+          <option>江戸川区</option>
+          <option>都外</option>
+        </select>
+      </div>
+
+      <div>
+        <label>ご利益（複数選択可）</label>
+        <div class="checks">
+          <label><input type="checkbox" name="blessings" value="金運">金運</label>
+          <label><input type="checkbox" name="blessings" value="商売繁盛">商売繁盛</label>
+          <label><input type="checkbox" name="blessings" value="勝運・仕事運">勝運・仕事運</label>
+          <label><input type="checkbox" name="blessings" value="縁結び">縁結び</label>
+          <label><input type="checkbox" name="blessings" value="家内安全">家内安全</label>
+          <label><input type="checkbox" name="blessings" value="子宝">子宝</label>
+          <label><input type="checkbox" name="blessings" value="学業成就">学業成就</label>
+          <label><input type="checkbox" name="blessings" value="健康">健康</label>
+          <label><input type="checkbox" name="blessings" value="厄除け">厄除け</label>
+          <label><input type="checkbox" name="blessings" value="交通安全">交通安全</label>
+          <label><input type="checkbox" name="blessings" value="心願成就">心願成就</label>
+          <label><input type="checkbox" name="blessings" value="開運">開運</label>
+        </div>
+      </div>
+
+      <div>
+        <label>参拝日</label>
+        <input type="date" name="visitDate" required />
+      </div>
+
+      <div class="inline">
+        <label>御朱印</label>
+        <label><input type="radio" name="goshuin" value="yes" checked />あり</label>
+        <label><input type="radio" name="goshuin" value="no" />なし</label>
+      </div>
+
+      <div>
+        <label>メモ</label>
+        <textarea name="memo" rows="3" placeholder="例：混雑していた／御朱印待ち15分 など"></textarea>
+      </div>
+
+      <button type="submit">保存（※次のステップでAPI接続）</button>
+    </form>
+  </section>
+
+  <hr />
+
+  <section>
+    <h2>動作確認</h2>
+    <p>サーバー起動確認：<a href="/test">/test</a> / <a href="/api/ping">/api/ping</a></p>
+    <p>次のステップでは、このページから API に送信して、記録一覧を表示します。</p>
+  </section>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
+form > div { margin: 8px 0; }
+.card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; margin: 10px 0; background: #fff; }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.memo { margin-top: 6px; color: #333; }
+button { padding: 6px 10px; }
+@media (min-width: 800px) {
+  body { max-width: 900px; margin: 20px auto; }
+}
