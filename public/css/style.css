@@ -1,9 +1,137 @@
-body { font-family: sans-serif; margin: 20px; line-height: 1.6; }
-form > div { margin: 8px 0; }
-.card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; margin: 10px 0; background: #fff; }
-.row { display: flex; justify-content: space-between; gap: 12px; }
-.memo { margin-top: 6px; color: #333; }
-button { padding: 6px 10px; }
-@media (min-width: 800px) {
-  body { max-width: 900px; margin: 20px auto; }
+body {
+  font-family: sans-serif;
+  margin: 20px;
+  line-height: 1.7;
+}
+
+h1 {
+  margin-bottom: 0.2rem;
+}
+
+.sub {
+  color: #555;
+  margin-top: 0;
+}
+
+section {
+  margin-top: 16px;
+}
+
+hr {
+  margin: 22px 0;
+}
+
+/* form */
+form > div {
+  margin: 10px 0;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.inline label {
+  display: inline-block;
+  font-weight: 400;
+  margin-right: 12px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.checks label {
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* goshuin option box */
+.goshuin-type {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+/* common UI */
+.hint {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.btn,
+.btn-sub,
+.btn-danger {
+  display: inline-block;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #111;
+}
+
+.btn {
+  font-weight: 700;
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-danger {
+  border-color: #f3b1b1;
+}
+
+/* cards */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.memo {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+/* layout */
+@media (min-width: 900px) {
+  body {
+    max-width: 900px;
+    margin: 20px auto;
+  }
 }

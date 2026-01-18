@@ -1,4 +1,40 @@
 {
-    "visits": [],
-    "nextId": 1
+  "visits": [
+    {
+      "id": 1,
+      "shrine": "HAL神宮",
+      "prefecture": "新宿区",
+      "blessings": [
+        "学業成就",
+        "開運"
+      ],
+      "visitDate": "2026-01-18",
+      "goshuin": true,
+      "goshuinTypes": [
+        "書置き"
+      ],
+      "memo": "初めてのメモ",
+      "createdAt": "2026-01-18T13:17:54.806Z",
+      "updatedAt": "2026-01-18T13:55:24.715Z"
+    },
+    {
+      "id": 2,
+      "shrine": "湯島天満宮",
+      "prefecture": "文京区",
+      "blessings": [
+        "学業成就",
+        "健康",
+        "開運"
+      ],
+      "visitDate": "2026-01-09",
+      "goshuin": true,
+      "goshuinTypes": [
+        "書置き"
+      ],
+      "memo": "初詣に行きました。大吉！",
+      "createdAt": "2026-01-18T13:19:33.579Z",
+      "updatedAt": "2026-01-18T13:56:14.288Z"
+    }
+  ],
+  "nextId": 3
 }

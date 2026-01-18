@@ -4,77 +4,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>JINJAZ | 神社巡礼メモ</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      margin: 20px;
-      line-height: 1.7;
-    }
-
-    h1 {
-      margin-bottom: 0.2rem;
-    }
-
-    .sub {
-      color: #555;
-      margin-top: 0;
-    }
-
-    form>div {
-      margin: 10px 0;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    input[type="text"],
-    input[type="date"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 8px;
-      box-sizing: border-box;
-    }
-
-    .inline label {
-      display: inline-block;
-      font-weight: 400;
-      margin-right: 12px;
-    }
-
-    .checks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-    }
-
-    .checks label {
-      font-weight: 400;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    button {
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-
-    hr {
-      margin: 22px 0;
-    }
-
-    @media (min-width: 900px) {
-      body {
-        max-width: 900px;
-        margin: 20px auto;
-      }
-    }
-  </style>
+  <title>JINJAZ</title>
+  <link rel="stylesheet" href="/css/style.css" />
 </head>
 
 <body>
@@ -82,10 +13,11 @@
   <p class="sub">神社巡礼メモ（東京バージョン）</p>
 
   <section>
-    <h2>今日はどの神社にお参りしました？</h2>
+    <h2 id="formTitle">今日はどの神社にお参りしました？</h2>
 
-    <!-- まだAPI未接続。次のステップでJSから /api/visit/create に送る -->
     <form id="createForm">
+      <input type="hidden" name="editId" id="editId" value="" />
+
       <div>
         <label>神社の名</label>
         <input type="text" name="shrine" placeholder="例：湯島天満宮" required />
@@ -95,7 +27,6 @@
         <label>所在地</label>
         <select name="prefecture" required>
           <option value="">選択してください</option>
-
           <option>千代田区</option>
           <option>中央区</option>
           <option>港区</option>
@@ -148,26 +79,49 @@
 
       <div class="inline">
         <label>御朱印</label>
-        <label><input type="radio" name="goshuin" value="yes" checked />あり</label>
         <label><input type="radio" name="goshuin" value="no" />なし</label>
+        <label><input type="radio" name="goshuin" value="yes" checked />あり</label>
+      </div>
+
+      <div id="goshuinTypeWrap" class="goshuin-type">
+        <label>御朱印の形式（複数選択可）</label>
+        <div class="checks">
+          <label><input type="checkbox" name="goshuinTypes" value="書置き">書置き</label>
+          <label><input type="checkbox" name="goshuinTypes" value="直書き">直書き</label>
+        </div>
       </div>
 
       <div>
         <label>メモ</label>
-        <textarea name="memo" rows="3" placeholder="例：混雑していた／御朱印待ち15分 など"></textarea>
+        <textarea id="memo" name="memo" rows="3" maxlength="140" placeholder="思い出を残しましょう"></textarea>
+        <p class="hint"><span id="memoCount">0</span>/140</p>
       </div>
 
-      <button type="submit">保存（※次のステップでAPI接続）</button>
+      <div class="actions">
+        <button type="submit" id="submitBtn">保存</button>
+        <button type="button" class="btn-sub" id="resetBtn">リセット</button>
+        <button type="button" class="btn-sub" id="cancelEditBtn" style="display:none;">編集をやめる</button>
+      </div>
     </form>
   </section>
 
   <hr />
 
   <section>
-    <h2>動作確認</h2>
-    <p>サーバー起動確認：<a href="/test">/test</a> / <a href="/api/ping">/api/ping</a></p>
-    <p>次のステップでは、このページから API に送信して、記録一覧を表示します。</p>
+    <h2>登録済みの神社</h2>
+    <div id="list"></div>
   </section>
+
+  <hr />
+
+  <section>
+    <a class="btn-sub" href="/">トップへ戻る</a>
+  </section>
+
+  <!-- UI用（御朱印表示、メモカウント、リセット） -->
+  <script src="/js/edit-ui.js"></script>
+  <!-- CRUD用（create/update/delete/list、?edit= 対応） -->
+  <script src="/js/app.js"></script>
 </body>
 
 </html>

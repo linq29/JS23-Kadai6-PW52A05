@@ -13,7 +13,6 @@ function saveDB(db) {
   fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), "utf-8");
 }
 
-// 一览（支持筛选/搜索）
 export function fetchVisits({ keyword, prefecture, goshuin, blessing } = {}) {
   const db = loadDB();
   let visits = db.visits;
@@ -39,10 +38,9 @@ export function fetchVisits({ keyword, prefecture, goshuin, blessing } = {}) {
     visits = visits.filter(v => Array.isArray(v.blessings) && v.blessings.includes(blessing));
   }
 
-  // 日期新的在前（字符串 YYYY-MM-DD 可直接比较）
-  visits = visits.slice().sort((a, b) => (b.visitDate || "").localeCompare(a.visitDate || ""));
-
-  return visits;
+  return visits
+    .slice()
+    .sort((a, b) => (b.visitDate || "").localeCompare(a.visitDate || "") || (b.id - a.id));
 }
 
 export function findVisitById(id) {
@@ -50,7 +48,7 @@ export function findVisitById(id) {
   return db.visits.find(v => v.id === Number(id)) || null;
 }
 
-export function createVisit({ shrine, prefecture, blessings, visitDate, goshuin, memo }) {
+export function createVisit({ shrine, prefecture, blessings, visitDate, goshuin, goshuinTypes, memo }) {
   const db = loadDB();
 
   const newVisit = {
@@ -60,6 +58,7 @@ export function createVisit({ shrine, prefecture, blessings, visitDate, goshuin,
     blessings: Array.isArray(blessings) ? blessings : [],
     visitDate: String(visitDate || "").trim(),
     goshuin: Boolean(goshuin),
+    goshuinTypes: Array.isArray(goshuinTypes) ? goshuinTypes : [],
     memo: String(memo || "").trim(),
     createdAt: new Date().toISOString()
   };
@@ -67,6 +66,29 @@ export function createVisit({ shrine, prefecture, blessings, visitDate, goshuin,
   db.visits.push(newVisit);
   saveDB(db);
   return newVisit;
+}
+
+export function updateVisit(id, patch) {
+  const db = loadDB();
+  const idx = db.visits.findIndex(v => v.id === Number(id));
+  if (idx === -1) return null;
+
+  const prev = db.visits[idx];
+  const next = {
+    ...prev,
+    shrine: String(patch.shrine || "").trim(),
+    prefecture: String(patch.prefecture || "").trim(),
+    blessings: Array.isArray(patch.blessings) ? patch.blessings : [],
+    visitDate: String(patch.visitDate || "").trim(),
+    goshuin: Boolean(patch.goshuin),
+    goshuinTypes: Array.isArray(patch.goshuinTypes) ? patch.goshuinTypes : [],
+    memo: String(patch.memo || "").trim(),
+    updatedAt: new Date().toISOString()
+  };
+
+  db.visits[idx] = next;
+  saveDB(db);
+  return next;
 }
 
 export function deleteVisit(id) {
