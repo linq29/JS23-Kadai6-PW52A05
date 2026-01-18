@@ -1,119 +1,104 @@
-body {
-  font-family: sans-serif;
-  margin: 20px;
-  line-height: 1.7;
+@charset "utf-8";
+
+/* ------------------------------ base */
+:root{
+  --gold: #b17f1b;
+  --red: #800000;
+  --ink: #302833;
+  --paper: #fbfaf5;
+  --line: #ddd;
+  --bg: #ffffff;
 }
 
-h1 {
-  margin-bottom: 0.2rem;
-}
-
-.sub {
-  color: #555;
-  margin-top: 0;
-}
-
-section {
-  margin-top: 16px;
-}
-
-hr {
-  margin: 22px 0;
-}
-
-/* form */
-form > div {
-  margin: 10px 0;
-}
-
-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-input[type="text"],
-input[type="date"],
-select,
-textarea {
-  width: 100%;
-  padding: 8px;
+* {
   box-sizing: border-box;
 }
 
-.inline label {
-  display: inline-block;
+body {
+  background-color: var(--bg);
+  color: var(--gold);
+  font-family: "M PLUS Rounded 1c", "Zen Maru Gothic", sans-serif;
   font-weight: 400;
-  margin-right: 12px;
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
 }
 
-.checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 14px;
+::selection {
+  background-color: var(--gold);
+  color: var(--paper);
 }
 
-.checks label {
-  font-weight: 400;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-button {
-  padding: 8px 12px;
-  cursor: pointer;
+h1, h2, h3, p {
+  margin: 0;
+  padding: 0;
 }
 
-/* goshuin option box */
-.goshuin-type {
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 10px 12px;
-  background: #fff;
+h1 {
+  text-align: center;
+  font-family: "Zen Antique Soft", serif;
+  font-size: 5.2em;
+  margin: 28px 0 8px;
 }
 
-/* common UI */
+.sub {
+  text-align: center;
+  color: var(--ink);
+  opacity: 0.85;
+  margin-bottom: 26px;
+}
+
+h2 {
+  font-family: "Zen Antique Soft", serif;
+  font-size: 1.4em;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--ink);
+  font-size: 1.05em;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 26px 0;
+}
+
+/* ------------------------------ layout */
+section {
+  padding: 0 18px;
+  margin: 18px auto;
+}
+
+@media (min-width: 900px) {
+  section {
+    max-width: 900px;
+    padding: 0 28px;
+  }
+}
+
+/* ------------------------------ common blocks */
 .hint {
   margin: 8px 0 0;
-  font-size: 0.9rem;
-  color: #666;
+  font-size: 0.95rem;
+  color: var(--ink);
+  opacity: 0.75;
 }
 
-.btn,
-.btn-sub,
-.btn-danger {
-  display: inline-block;
-  padding: 8px 12px;
-  text-decoration: none;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  background: #fff;
-  color: #111;
-}
-
-.btn {
-  font-weight: 700;
-}
-
-.actions {
-  margin-top: 10px;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.btn-danger {
-  border-color: #f3b1b1;
-}
-
-/* cards */
 .card {
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin: 10px 0;
-  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 14px;
+  margin: 12px 0;
+  background: var(--paper);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
 }
 
 .row {
@@ -124,14 +109,143 @@ button {
 }
 
 .memo {
-  margin-top: 8px;
+  margin-top: 10px;
   white-space: pre-wrap;
+  color: var(--ink);
+  opacity: 0.9;
 }
 
-/* layout */
-@media (min-width: 900px) {
-  body {
-    max-width: 900px;
-    margin: 20px auto;
-  }
+/* ------------------------------ buttons */
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn,
+.btn-sub,
+.btn-danger,
+button {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn {
+  border-color: rgba(177,127,27,0.35);
+  background: linear-gradient(180deg, #fff 0%, #fff8ea 100%);
+  font-weight: 700;
+}
+
+.btn:hover,
+.btn-sub:hover,
+button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(177,127,27,0.55);
+}
+
+.btn-danger {
+  border-color: rgba(128,0,0,0.25);
+  background: #fff;
+}
+
+.btn-danger:hover {
+  border-color: rgba(128,0,0,0.45);
+}
+
+/* ------------------------------ form */
+form > div {
+  margin: 12px 0;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--gold);
+}
+
+input[type="text"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(177,127,27,0.6);
+  box-shadow: 0 0 0 3px rgba(177,127,27,0.12);
+}
+
+.inline label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  margin-right: 14px;
+  color: var(--ink);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.checks label {
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.goshuin-type {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 12px;
+  background: #fff;
+}
+
+/* ------------------------------ search form tweaks (index) */
+#searchForm input[type="text"]{
+  flex: 1;
+  min-width: 240px;
+}
+#searchForm.actions{
+  margin-top: 0;
+}
+
+/* ------------------------------ ruby */
+ruby rt {
+  /* font-size: 0.65em; */
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.memo {
+  font-family: "Zen Antique Soft", serif;
+  font-size: 1em;
+}
+
+#proverbHiragana {
+  font-size: 1.5em;
 }

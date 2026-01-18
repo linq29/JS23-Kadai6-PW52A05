@@ -17,7 +17,7 @@ function resetFormInputsOnly() {
   const form = document.getElementById("createForm");
   form.reset();
 
-  // default: goshuin yes
+  // 御朱印：あり
   const yesRadio = form.querySelector('input[name="goshuin"][value="yes"]');
   if (yesRadio) yesRadio.checked = true;
 
@@ -26,18 +26,18 @@ function resetFormInputsOnly() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // goshuin
+  // 御朱印
   document.querySelectorAll('input[name="goshuin"]').forEach(r => {
     r.addEventListener("change", updateGoshuinTypeVisibility);
   });
   updateGoshuinTypeVisibility();
 
-  // memo count
+  // メモ字数カウント
   const memoEl = document.getElementById("memo");
   memoEl.addEventListener("input", updateMemoCount);
   updateMemoCount();
 
-  // reset button
+  // リセット
   document.getElementById("resetBtn").addEventListener("click", () => {
     resetFormInputsOnly();
   });
